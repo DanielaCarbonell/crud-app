@@ -6,7 +6,7 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// Conexión a MySQL
+// MySQL Connection
 const db = mysql.createConnection({
   host: "localhost",
   user: "root",
@@ -22,8 +22,8 @@ db.connect(err => {
   }
 });
 
-// Rutas CRUD
-// Crear usuario
+// CRUD Routes
+// Create user
 app.post("/users", (req, res) => {
   const { name, email, age } = req.body;
   db.query(
@@ -36,7 +36,7 @@ app.post("/users", (req, res) => {
   );
 });
 
-// Leer todos los usuarios
+// Read all the users
 app.get("/users", (req, res) => {
   db.query("SELECT * FROM users", (err, results) => {
     if (err) return res.status(500).json(err);
@@ -44,7 +44,7 @@ app.get("/users", (req, res) => {
   });
 });
 
-// Leer un usuario por id
+// Read one user by id
 app.get("/users/:id", (req, res) => {
   const { id } = req.params;
   db.query("SELECT * FROM users WHERE id = ?", [id], (err, results) => {
@@ -53,7 +53,7 @@ app.get("/users/:id", (req, res) => {
   });
 });
 
-// Actualizar usuario
+// Update user
 app.put("/users/:id", (req, res) => {
   const { id } = req.params;
   const { name, email, age } = req.body;
@@ -67,7 +67,7 @@ app.put("/users/:id", (req, res) => {
   );
 });
 
-// Eliminar usuario
+// Delete user
 app.delete("/users/:id", (req, res) => {
   const { id } = req.params;
   db.query("DELETE FROM users WHERE id = ?", [id], (err, result) => {
